@@ -8,8 +8,8 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
 
-    <title>MUMU STORE — Facebook • Instagram • TikTok | เพิ่มผู้ติดตาม</title>
-    <meta name="description" content="MUMU STORE — บริการด้าน Facebook • Instagram • TikTok | เพิ่มผู้ติดตาม รายการสินค้าเว็บไซต์และแอคเคานต์ และส่งบรีฟออนไลน์">
+    <title>MUMU STORE — บริการออกแบบเว็บไซต์และร้านค้าออนไลน์</title>
+    <meta name="description" content="MUMU STORE — บริการออกแบบเว็บไซต์หน้าร้าน ดูแลโซเชียลมีเดีย และส่งบรีฟออนไลน์">
 
     <!-- Favicon โลโก้ร้านบนแท็บเบราว์เซอร์ -->
     <link rel="icon" type="image/png" href="https://i.ibb.co/WpKxg27L/IMG-4908.png">
@@ -18,8 +18,8 @@
     <!-- Open Graph / Social Share Preview (แสดงชื่อร้าน + โลโก้ร้านเวลาส่งลิงก์ในแชท) -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MUMU STORE">
-    <meta property="og:title" content="MUMU STORE — Facebook • Instagram • TikTok | เพิ่มผู้ติดตาม">
-    <meta property="og:description" content="ยินดีต้อนรับสู่ MUMU STORE รายการสินค้าเว็บไซต์และแอคเคานต์ และส่งบรีฟออนไลน์ได้ที่นี่เลยค่ะ">
+    <meta property="og:title" content="MUMU STORE — บริการออกแบบเว็บไซต์และร้านค้าออนไลน์">
+    <meta property="og:description" content="ยินดีต้อนรับสู่ MUMU STORE รายการสินค้าเว็บไซต์และบริการออนไลน์ได้ที่นี่เลยค่ะ">
     <meta property="og:image" content="https://i.ibb.co/WpKxg27L/IMG-4908.png">
     <meta property="og:image:alt" content="MUMU STORE Logo">
 
@@ -915,8 +915,8 @@
                         <input type="text" id="admin-username" value="admin" required class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
                     </div>
                     <div>
-                        <label class="block font-medium text-[#232327] mb-1">รหัสผ่าน (Password)</label>
-                        <input type="password" id="admin-password" required placeholder="กรอกรหัสผ่านแอดมิน..." class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
+                        <label class="block font-medium text-[#232327] mb-1">รหัสเข้าใช้งานหลังบ้าน (Admin PIN)</label>
+                        <input type="text" id="admin-password" required autocomplete="off" placeholder="กรอกรหัสเข้าใช้งานหลังบ้าน..." class="sky-input w-full px-3.5 py-2.5 rounded-2xl" style="-webkit-text-security: disc;">
                     </div>
                     <button type="submit" class="w-full py-3 rounded-full bg-gradient-to-r from-[#0E0E10] to-[#232327] text-[#F2F2F5] font-bold shadow-md hover:opacity-95 transition">
                         เข้าสู่ระบบแอดมิน
@@ -1632,8 +1632,31 @@
             <!-- Login Form -->
             <form id="member-login-form" onsubmit="handleMemberLogin(event)" class="space-y-3 text-xs">
                 <div>
-                    <label class="block font-bold text-[#232327] mb-1">ชื่อผู้ใช้ (Username) *</label>
-                    <input type="text" id="login-member-user" required placeholder="กรอกชื่อผู้ใช้ของคุณ..." class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
+                    <label class="block font-bold text-[#232327] mb-1">ชื่อสมาชิก (Member Name) *</label>
+                    <input type="text" id="login-member-user" required autocomplete="off" placeholder="กรอกชื่อสมาชิกของคุณ..." class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
+                </div>
+                <div>
+                    <label class="block font-bold text-[#232327] mb-1">รหัส PIN สมาชิก *</label>
+                    <input type="text" id="login-member-pass" required autocomplete="off" placeholder="กรอกรหัส PIN..." class="sky-input w-full px-3.5 py-2.5 rounded-2xl" style="-webkit-text-security: disc;">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-full bg-[#232327] text-[#F2F2F5] font-bold hover:bg-[#0E0E10] transition shadow-sm">
+                    เข้าสู่ระบบสมาชิก ✨
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="member-register-form" onsubmit="handleMemberRegister(event)" class="hidden space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold text-[#232327] mb-1">ตั้งชื่อสมาชิก (Member Name) *</label>
+                    <input type="text" id="reg-member-user" required minlength="3" autocomplete="off" placeholder="เช่น mumu_fan01" class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
+                </div>
+                <div>
+                    <label class="block font-bold text-[#232327] mb-1">ตั้งรหัส PIN สมาชิก *</label>
+                    <input type="text" id="reg-member-pass" required minlength="4" autocomplete="off" placeholder="อย่างน้อย 4 ตัวอักษร" class="sky-input w-full px-3.5 py-2.5 rounded-2xl" style="-webkit-text-security: disc;">
+                </div>
+                <div>
+                    <label class="block font-bold text-[#232327] mb-1">ช่องทางติดต่อ (Line / Telegram)</label>
+                    <input type="text" id="reg-member-contact" placeholder="เช่น @lineid หรือ ลิงก์ติดต่อ" class="sky-input w-full px-3.5 py-2.5 rounded-2xl">
                 </div>
                 <div>
                     <label class="block font-bold text-[#232327] mb-1">รหัสผ่าน (Password) *</label>
