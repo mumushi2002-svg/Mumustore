@@ -1289,49 +1289,17 @@
                     <!-- Telegram Bot Notification & Instant Slip Approval Settings Card -->
                     <div class="cloud-card rounded-[24px] p-5 space-y-4">
                         <div class="border-b border-[#C9C9D2] pb-3">
-                            <h3 class="font-bold text-sm text-[#0E0E10]">📊 เชื่อมต่อ Google Apps Script (ชีตฐานข้อมูล) &amp; ✈️ Telegram แม่ค้า</h3>
-                            <p class="text-[11px] text-[#63636E] mt-0.5">ใส่ลิงก์ Google Apps Script Web App URL ครั้งเดียว ระบบจะซิงค์ข้อมูลร้าน สมาชิก สต๊อก และปุ่มอนุมัติใน Telegram ให้อัตโนมัติทุกครั้งที่บันทึก</p>
+                            <h3 class="font-bold text-sm text-[#0E0E10]">✈️ แจ้งเตือน Telegram แม่ค้า &amp; ซิงค์ฐานข้อมูลชีต</h3>
+                            <p class="text-[11px] text-[#63636E] mt-0.5">ตั้งค่าเชื่อมต่อ Telegram (ID: 8225065569) และ Google Sheets ไว้ในโค้ดเรียบร้อยแล้ว</p>
                         </div>
 
-                        <div class="space-y-3 text-xs">
-                            <div class="p-3.5 rounded-2xl bg-[#F2F2F5] border-2 border-[#232327] space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <label class="font-bold text-[#0E0E10]">🔗 ลิงก์ Google Apps Script Web App URL (ชีตฐานข้อมูลร้าน)</label>
-                                    <span id="gas-connection-status-pill" class="px-2.5 py-0.5 rounded-full bg-white border border-[#C9C9D2] text-[10px] font-bold text-[#63636E]">ยังไม่ระบุลิงก์</span>
-                                </div>
-                                <div class="flex flex-col sm:flex-row gap-2">
-                                    <input type="url" id="admin-gas-webapp-url" oninput="saveGasWebAppUrlLive(this.value)" placeholder="วางลิงก์ https://script.google.com/macros/s/xxxxx/exec ที่นี่..." class="sky-input bg-white flex-1 px-3.5 py-2.5 rounded-2xl font-mono text-[11px]">
-                                    <button type="button" onclick="testAndSyncGoogleSheetNow()" class="px-4 py-2.5 rounded-2xl bg-[#232327] text-[#F2F2F5] font-bold text-[11px] hover:bg-[#0E0E10] transition shrink-0">
-                                        🔄 เชื่อมต่อ &amp; ซิงค์ชีตทันที
-                                    </button>
-                                </div>
-                                <p class="text-[10px] text-[#63636E]">เมื่อวางลิงก์แล้ว ระบบจะบันทึกให้อัตโนมัติ และส่งข้อมูลบรีฟ สลิปเติมเครดิต สมาชิก และรายการสินค้า/สต๊อกลง Google Sheets ทุกครั้งที่มีการบันทึก</p>
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block font-bold text-[#232327] mb-1">Telegram Bot HTTP API Token</label>
-                                    <input type="text" id="admin-tg-bot-token" placeholder="เช่น 9186534449:AAErMRqBIa-mr68ijr9AQOX3YjGYIVLqUm4" class="sky-input w-full px-3.5 py-2 rounded-2xl font-mono text-[11px]">
-                                </div>
-                                <div>
-                                    <label class="block font-bold text-[#232327] mb-1">Telegram Chat ID ของแม่ค้า (ตัวเลขห้องแชท)</label>
-                                    <div class="flex gap-1.5">
-                                        <input type="text" id="admin-tg-chat-id" placeholder="กดปุ่มดึง Chat ID อัตโนมัติ →" class="sky-input flex-1 px-3.5 py-2 rounded-2xl font-mono text-[11px]">
-                                        <button type="button" onclick="autoDetectTelegramChatId()" class="px-3 py-2 rounded-2xl bg-[#232327] text-[#F2F2F5] font-bold text-[10px] hover:bg-[#0E0E10] transition shrink-0">
-                                            🔍 ดึง Chat ID อัตโนมัติ
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap gap-2 pt-1">
-                                <button type="button" onclick="saveTelegramAdminSettings()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0E0E10] to-[#232327] text-[#F2F2F5] font-bold hover:opacity-95 transition shadow-sm">
-                                    บันทึกการตั้งค่าทั้งหมด &amp; ซิงค์ชีต ✨
-                                </button>
-                                <button type="button" onclick="testTelegramAdminAlert()" class="px-4 py-2.5 rounded-full bg-white border border-[#232327] text-[#0E0E10] font-bold hover:bg-[#F2F2F5] transition">
-                                    🔔 ทดสอบส่งแจ้งเตือนเข้า Telegram
-                                </button>
-                            </div>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <button type="button" onclick="testTelegramAdminAlert()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0E0E10] to-[#232327] text-[#F2F2F5] font-bold hover:opacity-95 transition shadow-sm">
+                                🔔 ทดสอบส่งแจ้งเตือนเข้า Telegram
+                            </button>
+                            <button type="button" onclick="testAndSyncGoogleSheetNow()" class="px-4 py-2.5 rounded-full bg-white border border-[#232327] text-[#0E0E10] font-bold hover:bg-[#F2F2F5] transition">
+                                🔄 ซิงค์ข้อมูลกับ Google Sheets
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -2099,7 +2067,7 @@
         }
 
         // --- Store Profile Settings ---
-        const DEFAULT_STORE_PROFILE_URL = 'https://i.ibb.co/WpKxg27L/IMG-4908.png';
+        const DEFAULT_STORE_PROFILE_URL = 'https://script.google.com/macros/s/AKfycbzkMtTbXNJgp5VmU_Q7eSrsWfOOrPI18EGYiLgU5Edu1NtPShZXVZM2fWni5KUZpowP/exec';
         function applyStoreProfileImage(url) {
             const finalUrl = url || DEFAULT_STORE_PROFILE_URL;
             document.querySelectorAll('.store-profile-img').forEach(img => {
@@ -3887,6 +3855,7 @@ ${detail}
         }
 
         // --- Telegram Admin Top-up Notification & Instant Approval Bridge ---
+        // ใส่ลิงก์ Google Apps Script Web App URL (https://script.google.com/macros/s/xxxxx/exec) ที่บรรทัดด้านล่างนี้ได้เลย
         const DEFAULT_GAS_WEBAPP_URL = '';
 
         const defaultTelegramSettings = {
@@ -3947,6 +3916,75 @@ ${detail}
                 localStorage.setItem('mumu_telegram_admin_v1', JSON.stringify(telegramAdminSettings));
             } catch (e) {}
             updateGasStatusBadgeUI();
+        }
+
+        function copyEmbeddedGasScript() {
+            const gasTemplate = `/**
+ * MUMU STORE — Google Apps Script Backend API for Google Sheets
+ */
+const SHEETS = { BRIEFS: 'Briefs_Orders', MEMBERS: 'Members', TOPUPS: 'Topup_Slips', PRODUCTS: 'Products_Stock', SETTINGS: 'Store_Settings' };
+const TELEGRAM_BOT_TOKEN = '${telegramAdminSettings.botToken || '9186534449:AAErMRqBIa-mr68ijr9AQOX3YjGYIVLqUm4'}';
+const TELEGRAM_ADMIN_CHAT_ID = '${telegramAdminSettings.chatId || '8225065569'}';
+
+function setupSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  ensureSheet(ss, SHEETS.BRIEFS, ['ID', 'วันเวลาที่ส่ง', 'ชื่อลูกค้า/ร้าน', 'หมวดหมู่/รายการ', 'สี/สถานะ', 'รายละเอียดงาน/รหัสที่ส่งมอบ', 'ช่องทางติดต่อ', 'รูปสลิป (Data/URL)', 'Timestamp']);
+  ensureSheet(ss, SHEETS.MEMBERS, ['Username', 'Password', 'ช่องทางติดต่อ', 'วันที่สมัคร', 'เติมเข้ามาทั้งหมด (฿)', 'ใช้สั่งซื้อไปทั้งหมด (฿)', 'เครดิตคงเหลือ (฿)', 'LINE_User_ID']);
+  ensureSheet(ss, SHEETS.TOPUPS, ['Slip_ID', 'Username', 'จำนวนเงิน (฿)', 'สถานะ (PENDING/APPROVED/REJECTED)', 'วันเวลาที่ส่งสลิป', 'รูปสลิป (Data/URL)']);
+  ensureSheet(ss, SHEETS.PRODUCTS, ['Product_ID', 'ประเภท (ACCOUNT/WEBSITE)', 'หมวดหมู่', 'ป้ายกำกับ', 'ชื่อสินค้า', 'ราคา', 'รูปแบบรับสินค้า', 'รายการสต๊อก (คั่นด้วย ||)', 'รูปสินค้า', 'รายละเอียด']);
+  ensureSheet(ss, SHEETS.SETTINGS, ['Key', 'Value', 'อัปเดตล่าสุด']);
+}
+function ensureSheet(ss, name, headers) {
+  let s = ss.getSheetByName(name);
+  if (!s) { s = ss.insertSheet(name); s.appendRow(headers); s.getRange(1, 1, 1, headers.length).setFontWeight('bold').setBackground('#232327').setFontColor('#FFFFFF'); s.setFrozenRows(1); }
+  return s;
+}
+function doGet(e) {
+  setupSheets(); const ss = SpreadsheetApp.getActiveSpreadsheet();
+  return ContentService.createTextOutput(JSON.stringify({
+    success: true,
+    briefs: getRows(ss.getSheetByName(SHEETS.BRIEFS)).reverse(),
+    members: getRows(ss.getSheetByName(SHEETS.MEMBERS)),
+    topups: getRows(ss.getSheetByName(SHEETS.TOPUPS)).reverse(),
+    products: getRows(ss.getSheetByName(SHEETS.PRODUCTS)),
+    settings: getRows(ss.getSheetByName(SHEETS.SETTINGS))
+  })).setMimeType(ContentService.MimeType.JSON);
+}
+function doPost(e) {
+  setupSheets(); const ss = SpreadsheetApp.getActiveSpreadsheet(); const p = JSON.parse(e.postData.contents || '{}');
+  if (p.callback_query) {
+    const cb = p.callback_query, parts = String(cb.data || '').split('|'), cmd = parts[0], slipId = parts[1] || '', user = parts[2] || '', amt = Number(parts[3]) || 0;
+    if (cmd === 'approve_slip' || cmd === 'reject_slip') {
+      const st = cmd === 'approve_slip' ? 'APPROVED' : 'REJECTED';
+      verifySlip(ss, slipId, user, amt, st);
+      UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/answerCallbackQuery', { method: 'post', contentType: 'application/json', payload: JSON.stringify({ callback_query_id: cb.id, text: st === 'APPROVED' ? 'อนุมัติเครดิตให้ ' + user + ' แล้ว!' : 'ปฏิเสธสลิปแล้ว' }), muteHttpExceptions: true });
+      if (cb.message && cb.message.message_id) {
+        const isPhoto = cb.message.caption !== undefined;
+        const body = { chat_id: cb.message.chat.id, message_id: cb.message.message_id, reply_markup: { inline_keyboard: [] } };
+        const note = st === 'APPROVED' ? '\\n\\n✅ [อนุมัติเติมเครดิตเรียบร้อยแล้ว +' + amt.toFixed(2) + ' ฿]' : '\\n\\n❌ [ปฏิเสธสลิปนี้แล้ว]';
+        if (isPhoto) body.caption = (cb.message.caption || '') + note; else body.text = (cb.message.text || '') + note;
+        UrlFetchApp.fetch('https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + (isPhoto ? '/editMessageCaption' : '/editMessageText'), { method: 'post', contentType: 'application/json', payload: JSON.stringify(body), muteHttpExceptions: true });
+      }
+      return jsonOut({ success: true });
+    }
+  }
+  const act = p.action || '';
+  if (act === 'saveBrief') { const d = p.data || {}; ss.getSheetByName(SHEETS.BRIEFS).appendRow([d.id || '', d.submittedAt || '', d.name || '', d.pkg || '', d.color || '', d.detail || '', d.contact || '', d.slipImage || '', d.createdAt || Date.now()]); }
+  else if (act === 'registerMember') { const d = p.data || {}; ss.getSheetByName(SHEETS.MEMBERS).appendRow([d.username, d.password, d.contact || '', d.joinedAt || '', 0, 0, 0, d.lineUserId || '']); }
+  else if (act === 'submitTopupSlip') { const d = p.data || {}; ss.getSheetByName(SHEETS.TOPUPS).appendRow([d.id, d.username, Number(d.amount) || 0, 'PENDING', d.submittedAt || '', d.slipImage || '']); }
+  else if (act === 'verifyTopupSlip') { verifySlip(ss, p.slipId, p.username, Number(p.amount) || 0, p.status || 'APPROVED'); }
+  else if (act === 'syncProducts') { const s = ss.getSheetByName(SHEETS.PRODUCTS); if (s.getLastRow() > 1) s.deleteRows(2, s.getLastRow() - 1); (p.products || []).forEach(x => s.appendRow([x.id, x.type, x.category || '', x.badge || '', x.title, x.price, x.deliveryMode || 'AUTO_STOCK', Array.isArray(x.stockItems) ? x.stockItems.join('||') : '', x.imageUrl || '', x.desc || ''])); }
+  else if (act === 'saveSettings') { const s = ss.getSheetByName(SHEETS.SETTINGS), rows = s.getDataRange().getValues(); let r = -1; for (let i = 1; i < rows.length; i++) if (String(rows[i][0]) === String(p.key)) { r = i + 1; break; } if (r > 0) { s.getRange(r, 2).setValue(p.value); s.getRange(r, 3).setValue(new Date().toLocaleString('th-TH')); } else s.appendRow([p.key, p.value, new Date().toLocaleString('th-TH')]); }
+  return jsonOut({ success: true });
+}
+function verifySlip(ss, slipId, user, amt, st) {
+  const ts = ss.getSheetByName(SHEETS.TOPUPS), ms = ss.getSheetByName(SHEETS.MEMBERS), tr = ts.getDataRange().getValues();
+  for (let i = 1; i < tr.length; i++) if (String(tr[i][0]) === String(slipId)) { if (tr[i][3] === 'APPROVED' || tr[i][3] === 'REJECTED') return; user = tr[i][1] || user; if (amt > 0) ts.getRange(i + 1, 3).setValue(amt); else amt = Number(tr[i][2]) || 0; ts.getRange(i + 1, 4).setValue(st); break; }
+  if (st === 'APPROVED' && user && amt > 0) { const mr = ms.getDataRange().getValues(); for (let j = 1; j < mr.length; j++) if (String(mr[j][0]).toLowerCase() === String(user).toLowerCase()) { const top = (Number(mr[j][4]) || 0) + amt, sp = Number(mr[j][5]) || 0; ms.getRange(j + 1, 5).setValue(top); ms.getRange(j + 1, 7).setValue(Math.max(0, top - sp)); break; } }
+}
+function getRows(s) { if (!s) return []; const d = s.getDataRange().getValues(); if (d.length <= 1) return []; const h = d[0], out = []; for (let i = 1; i < d.length; i++) { const o = {}; for (let j = 0; j < h.length; j++) o[h[j]] = d[i][j]; out.push(o); } return out; }
+function jsonOut(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }`;
+            copyTextToClipboard(gasTemplate, 'คัดลอกโค้ด Google Apps Script (Code.gs) เรียบร้อยแล้ว! นำไปวางใน Apps Script ได้เลย 📋');
         }
 
         async function testAndSyncGoogleSheetNow() {
